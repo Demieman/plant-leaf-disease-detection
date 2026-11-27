@@ -130,7 +130,7 @@ try:
     with st.spinner("Loading the trained SVM model..."):
         svm_model, class_names, model_path = load_model()
 
-    st.success("SVM model loaded successfully.")
+    #st.success("SVM model loaded successfully.")
 
 except Exception as exc:
     st.error(f"Model loading failed: {exc}")

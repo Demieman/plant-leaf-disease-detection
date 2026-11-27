@@ -13,12 +13,6 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from segment import analyze
 from features import extract_features
-
-
-# ----------------------------------------
-# 1. INITIALIZE FLASK APPLICATION
-# ----------------------------------------
-
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
@@ -28,11 +22,6 @@ MODEL_PATH = BASE_DIR / "models" / "leaf_svm_10.joblib"
 EXPECTED_CLASSES = 10
 EXPECTED_FEATURE_VERSION = 2
 EXPECTED_FEATURE_COUNT = 116
-
-
-# ----------------------------------------
-# 2. LOAD AND VALIDATE SVM MODEL
-# ----------------------------------------
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(
@@ -80,12 +69,6 @@ print("Feature version:", feature_version)
 print("Feature count:", feature_count)
 print("Model classes:", svm_model.classes_)
 print("======================================\n")
-
-
-# ----------------------------------------
-# 3. FRIENDLY CLASS NAMES
-# ----------------------------------------
-
 CLASS_LABELS = {
     "Tomato__Target_Spot": "Tomato Target Spot",
     "Tomato__Tomato_mosaic_virus": "Tomato Mosaic Virus",
@@ -102,10 +85,6 @@ CLASS_LABELS = {
 }
 
 
-# ----------------------------------------
-# 4. CONVERT IMAGE TO BASE64
-# ----------------------------------------
-
 def to_data_url(array, mode="RGB"):
 
     output = BytesIO()
@@ -120,11 +99,6 @@ def to_data_url(array, mode="RGB"):
     ).decode("ascii")
 
     return "data:image/png;base64," + encoded
-
-
-# ----------------------------------------
-# 5. MAIN APPLICATION ROUTE
-# ----------------------------------------
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -166,9 +140,6 @@ def index():
                     "Image resolution is too large."
                 )
 
-            # --------------------------------
-            # 6. CONVERT RGB TO BGR
-            # --------------------------------
 
             rgb = np.asarray(
                 img,
@@ -179,10 +150,6 @@ def index():
                 rgb,
                 cv2.COLOR_RGB2BGR
             )
-
-            # --------------------------------
-            # 7. SVM FEATURE EXTRACTION
-            # --------------------------------
 
             extracted = extract_features(
                 image_bgr
@@ -200,10 +167,6 @@ def index():
                 dtype=np.float32
             ).reshape(1, -1)
 
-            # --------------------------------
-            # 8. SVM CLASSIFICATION
-            # --------------------------------
-
             prediction = svm_model.predict(
                 feature_vector
             )[0]
@@ -214,10 +177,6 @@ def index():
                 predicted_class,
                 predicted_class
             )
-
-            # --------------------------------
-            # 9. CLASS PROBABILITY
-            # --------------------------------
 
             confidence = None
             probabilities = None
@@ -244,10 +203,6 @@ def index():
                         ),
                         2
                     )
-
-            # --------------------------------
-            # 10. FLASK SVM DIAGNOSTICS
-            # --------------------------------
 
             print("\n========== FLASK SVM DIAGNOSTICS ==========")
 

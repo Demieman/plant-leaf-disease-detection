@@ -115,9 +115,7 @@ def load_model():
 st.title("🌿 Plant Leaf Disease Detection System")
 
 st.write(
-    "Upload a tomato leaf image to classify its disease "
-    "using a trained Support Vector Machine (SVM) model. "
-    "The application also provides K-Means color segmentation "
+    "Upload a tomato leaf image K-Means color segmentation and to classify it's diseases using SVM "
     "and a visual analysis of potentially discolored regions."
 )
 
